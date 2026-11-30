@@ -114,7 +114,7 @@ tasks:
       STAMP: "{{.BUILD_VERSION}} {{.GIT_COMMIT}}"
     cmds:
       - mkdir -p {{.BIN_DIR}}
-      - "{{.CGO}} {{.GOHOST}} go build -a -trimpath -ldflags='{{.LDFLAGS}}' -o {{.BIN_PATH}} cmd/{{.APP_NAME}}/main.go"
+      - "{{.CGO}} {{.GOHOST}} go build -a -trimpath -ldflags='{{.LDFLAGS}}' -o {{.BIN_PATH}} ./cmd/{{.APP_NAME}}"
       - echo "{{.STAMP}}" > {{.BIN_PATH}}.stamp
     sources:
       # Add any files pulled in with go:embed. They change the binary, but
